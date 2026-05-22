@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Daniel Mao | Software Engineer</title>
+  <meta name="description" content="Software Engineer with 3+ years of experience building full-stack applications, AI/ML pipelines, and cloud-native systems. Based in Annandale, VA."/>
+  <meta name="author" content="Daniel Mao"/>
+  <meta name="keywords" content="Daniel Mao, Software Engineer, AI/ML, Full Stack, React, Python, FastAPI, AWS, LangGraph"/>
+  <meta property="og:title" content="Daniel Mao | Software Engineer"/>
+  <meta property="og:description" content="Software Engineer with 3+ years of experience building full-stack applications, AI/ML pipelines, and cloud-native systems."/>
+  <meta property="og:type" content="profile"/>
+  <link rel="icon" href="/images/favicon.ico" type="image/x-icon"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=EB+Garamond:wght@400..800&display=swap');
+
+    :root {
+      --font-inter: 'Inter', sans-serif;
+      --font-eb-garamond: 'EB Garamond', serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { font-family: var(--font-inter); scroll-behavior: smooth; }
+
+    body { margin: 0; -webkit-font-smoothing: antialiased; }
+
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes living-bg {
+      0%   { transform: scale(1.05) translate(0, 0); }
+      50%  { transform: scale(1.15) translate(-1%, -1%); }
+      100% { transform: scale(1.05) translate(0, 0); }
+    }
+    @keyframes living-bg-slow {
+      0%   { transform: scale(1.1) rotate(0deg); }
+      50%  { transform: scale(1.2) rotate(1deg); }
+      100% { transform: scale(1.1) rotate(0deg); }
+    }
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scroll-progress {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    .animate-living-bg      { animation: living-bg 60s ease-in-out infinite; }
+    .animate-living-bg-slow { animation: living-bg-slow 120s ease-in-out infinite; }
+    .animate-fade-in-up     { animation: fade-in-up 0.7s ease both; }
+
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #6366f1, #3b82f6);
+      transform-origin: left;
+      transform: scaleX(0);
+      z-index: 9999;
+      transition: transform 0.1s linear;
+    }
+
+    .section-fade {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .section-fade.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .font-garamond { font-family: var(--font-eb-garamond); }
+
+    /* ─── Project filter bar ────────────────────────────── */
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background: rgba(255,255,255,0.55);
+      color: #475569;
+      border-color: rgba(203,213,225,0.7);
+      backdrop-filter: blur(8px);
+    }
+    html.dark .filter-btn {
+      background: rgba(30,41,59,0.6);
+      color: #94a3b8;
+      border-color: rgba(71,85,105,0.5);
+    }
+    .filter-btn:hover:not(.active) {
+      border-color: #6366f1;
+      color: #6366f1;
+      background: rgba(238,242,255,0.7);
+    }
+    html.dark .filter-btn:hover:not(.active) {
+      border-color: #818cf8;
+      color: #818cf8;
+      background: rgba(67,56,202,0.15);
+    }
+    .filter-btn.active {
+      background: #4f46e5;
+      color: #fff;
+      border-color: #4f46e5;
+      box-shadow: 0 4px 14px rgba(79,70,229,0.35);
+    }
+    .project-card {
+      transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+    }
+    .project-card.dimmed {
+      opacity: 0.25;
+      filter: grayscale(0.5);
+      transform: scale(0.98);
+    }
+
+    /* ─── Typewriter ─────────────────────────────────────── */
+    #typed-title {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2.5px solid #6366f1;
+      animation: blink-cursor 0.75s step-end infinite;
+    }
+    #typed-title.done {
+      animation: blink-cursor 0.75s step-end infinite;
+    }
+    @keyframes blink-cursor {
+      0%, 100% { border-color: #6366f1; }
+      50%       { border-color: transparent; }
+    }
+
+    /* Day/Night backgrounds */
+    #bg-night { opacity: 1; transition: opacity 1s ease; }
+    #bg-day   { opacity: 0; transition: opacity 1s ease; }
+    html.light #bg-night { opacity: 0; }
+    html.light #bg-day   { opacity: 1; }
+
+    /* Sidebar active nav */
+    .nav-btn { transition: all 0.2s ease; }
+    .nav-btn.active {
+      background-color: #4f46e5;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(79,70,229,0.3);
+    }
+    .nav-btn:not(.active):hover {
+      background-color: rgba(238,242,255,0.5);
+      color: #4f46e5;
+    }
+    html.dark .nav-btn:not(.active):hover {
+      background-color: rgba(67,56,202,0.15);
+      color: #a5b4fc;
+    }
+
+    /* ─── Hero banner ────────────────────────────────────── */
+    @keyframes banner-bg {
+      0%, 100% { background-position: 0% 50%; }
+      50%       { background-position: 100% 50%; }
+    }
+    @keyframes name-shimmer {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    .hero-banner {
+      background-size: 300% 300%;
+      animation: banner-bg 10s ease infinite;
+      background-image: linear-gradient(135deg,
+        #f0f4ff 0%, #e0e7ff 25%, #ede9fe 50%, #dbeafe 75%, #f0f4ff 100%);
+    }
+    html.dark .hero-banner {
+      background-image: linear-gradient(135deg,
+        #0f172a 0%, #1e1b4b 20%, #2e1065 45%, #1e1b4b 70%, #0f172a 100%);
+    }
+    .hero-name {
+      background: linear-gradient(90deg,
+        #6366f1 0%, #a78bfa 25%, #38bdf8 50%, #818cf8 75%, #6366f1 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: name-shimmer 5s linear infinite;
+      display: inline-block;
+    }
+
+    /* ─── Three.js canvas ───────────────────────────────── */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -5;
+      pointer-events: none;
+    }
+
+    /* ─── Card zoom ──────────────────────────────────────── */
+    .tilt-card {
+      transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s ease;
+    }
+    .tilt-card:hover {
+      transform: scale(1.025);
+      box-shadow: 0 24px 48px rgba(99,102,241,0.18), 0 8px 20px rgba(0,0,0,0.15) !important;
+    }
+
+    /* ─── Cursor spotlight ───────────────────────────────── */
+    #cursor-glow {
+      pointer-events: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 520px; height: 520px;
+      border-radius: 9999px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(99,102,241,0.13) 0%, rgba(99,102,241,0.05) 40%, transparent 70%);
+      transition: opacity 0.4s ease;
+      z-index: 9999;
+      mix-blend-mode: normal;
+      will-change: transform;
+    }
+    html.light #cursor-glow {
+      background: radial-gradient(circle, rgba(99,102,241,0.09) 0%, rgba(99,102,241,0.03) 40%, transparent 70%);
+    }
+    #cursor-glow.hidden-glow { opacity: 0; }
+
+    /* ─── Footer icon buttons ────────────────────────────── */
+    .footer-icon-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 9999px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #6366f1;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .footer-icon-btn:hover {
+      background: #6366f1;
+      border-color: #6366f1;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+    html.dark .footer-icon-btn {
+      border-color: rgba(99,102,241,0.35);
+      background: rgba(30,27,75,0.5);
+      color: #a5b4fc;
+    }
+    html.dark .footer-icon-btn:hover {
+      background: rgba(99,102,241,0.25);
+      border-color: #6366f1;
+      color: #ffffff;
+    }
+
+    /* ─── Skill rings ────────────────────────────────────── */
+    .skill-ring-wrap {
+      cursor: default;
+    }
+    .skill-track {
+      stroke: rgba(99,102,241,0.12);
+    }
+    html.light .skill-track {
+      stroke: rgba(99,102,241,0.18);
+    }
+    .skill-fill {
+      stroke-linecap: round;
+    }
+    .skill-ring-wrap:hover .skill-ring-container svg {
+      transform: scale(1.08);
+      transition: transform 0.3s ease;
+    }
+    .skill-ring-container svg {
+      transition: transform 0.4s ease;
+    }
+    .skill-pct {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tag chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(238,242,255,0.8);
+      color: #4338ca;
+      border: 1px solid rgba(199,210,254,0.6);
+    }
+    html.dark .chip {
+      background: rgba(67,56,202,0.15);
+      color: #a5b4fc;
+      border-color: rgba(99,102,241,0.25);
+    }
+  </style>
+  <script>
+    // Apply dark/light based on stored preference or time of day
+    (function() {
+      try {
+        var stored = localStorage.getItem('dm-color-scheme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        } else if (stored === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        } else {
+          // auto: day 6am–6pm = light, else dark
+          var h = new Date().getHours();
+          if (h >= 6 && h < 18) {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+          }
+        }
+      } catch(e) {}
+    })();
+  </script>
+</head>
+<body class="font-sans antialiased bg-transparent">
+
+<div class="scroll-progress-bar" id="scroll-bar" aria-hidden="true"></div>
+<div id="cursor-glow" aria-hidden="true"></div>
+
+<!-- ─── BACKGROUND ─────────────────────────────────────── -->
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="fixed inset-0 z-[-10] overflow-hidden pointer-events-none">
+  <!-- Night -->
+  <div id="bg-night" class="absolute inset-0">
+    <div class="absolute inset-0 bg-slate-950"></div>
+    <img alt="Night Sky" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover animate-living-bg-slow" src="/images/night.avif"/>
+    <div class="absolute inset-0 bg-slate-950/50 backdrop-blur-[1px]"></div>
+  </div>
+  <!-- Day -->
+  <div id="bg-day" class="absolute inset-0">
+    <div class="absolute inset-0 bg-blue-300"></div>
+    <img alt="Day Sky" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover animate-living-bg" src="/images/daytime.avif"/>
+    <div class="absolute inset-0 bg-white/20 backdrop-blur-[2px]"></div>
+  </div>
+</div>
+
+<!-- ─── THEME / LAYOUT TOGGLE (desktop, top-right) ───────── -->
+<div class="fixed top-4 right-4 z-[60] hidden md:flex items-center space-x-2">
+  <button id="theme-toggle"
+    class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-500 dark:hover:border-indigo-400 hover:text-indigo-600 transition-all duration-300 shadow-sm hover:shadow-md flex items-center justify-center"
+    aria-label="Toggle dark mode">
+    <!-- Sun icon (shown in dark mode) -->
+    <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden dark:block">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2m-4.93-7.07-1.41 1.41M6.34 17.66l-1.41 1.41"/>
+    </svg>
+    <!-- Moon icon (shown in light mode) -->
+    <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="block dark:hidden">
+      <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>
+    </svg>
+  </button>
+</div>
+
+<div class="min-h-screen flex bg-transparent transition-colors duration-300 flex-col md:flex-row">
+
+  <!-- ─── SIDEBAR (desktop) ──────────────────────────────── -->
+  <aside class="hidden md:flex flex-col w-80 h-screen fixed left-0 top-0 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border-r border-slate-200 dark:border-slate-800 p-8 z-30 shadow-sm overflow-hidden"
+    aria-label="Navigation sidebar">
+
+    <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-indigo-50/50 dark:from-indigo-900/20 to-transparent pointer-events-none"></div>
+
+    <!-- Profile -->
+    <div class="relative z-20 mb-6">
+      <a href="#about" class="mb-6 group cursor-pointer flex items-center gap-4">
+        <div class="relative shrink-0">
+          <div class="absolute -inset-1.5 bg-gradient-to-tr from-indigo-500 to-blue-500 rounded-2xl blur opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
+          <img alt="Daniel Mao" loading="lazy" width="64" height="64"
+            class="w-16 h-16 rounded-2xl object-cover relative z-10 ring-2 ring-white dark:ring-slate-800 shadow-xl transition-transform duration-500 group-hover:scale-105"
+            src="/images/avatar.avif"/>
+        </div>
+        <div class="overflow-hidden">
+          <span class="block text-xl font-black text-slate-900 dark:text-white tracking-tighter">Daniel Mao</span>
+          <p class="text-[8px] text-indigo-500 dark:text-indigo-400 font-black mt-0.5 uppercase tracking-[0.2em] whitespace-nowrap">Software Engineer</p>
+        </div>
+      </a>
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 space-y-6 overflow-y-auto pr-2 -mr-2 scrollbar-hide relative z-10" aria-label="Portfolio sections">
+      <div>
+        <div class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-[0.3em] mb-4 px-4 flex items-center">
+          <span class="shrink-0">Navigation</span>
+          <div class="ml-4 flex-1 h-px bg-slate-100/50 dark:bg-slate-800/50"></div>
+        </div>
+        <div class="space-y-2" id="nav-links">
+          <button data-target="about" class="nav-btn active group w-full flex items-center px-4 py-3 text-sm font-bold rounded-xl">
+            <span class="mr-3"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            About
+          </button>
+          <button data-target="experience" class="nav-btn group w-full flex items-center px-4 py-3 text-sm font-bold rounded-xl text-slate-600 dark:text-slate-300">
+            <span class="mr-3"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>
+            Experience
+          </button>
+          <button data-target="education" class="nav-btn group w-full flex items-center px-4 py-3 text-sm font-bold rounded-xl text-slate-600 dark:text-slate-300">
+            <span class="mr-3"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+            Education
+          </button>
+          <button data-target="projects" class="nav-btn group w-full flex items-center px-4 py-3 text-sm font-bold rounded-xl text-slate-600 dark:text-slate-300">
+            <span class="mr-3"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
+            Projects
+          </button>
+          <button data-target="skills" class="nav-btn group w-full flex items-center px-4 py-3 text-sm font-bold rounded-xl text-slate-600 dark:text-slate-300">
+            <span class="mr-3"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
+            Skills
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Connect -->
+    <div class="pt-8 border-t border-slate-100 dark:border-slate-800 relative z-10">
+      <div class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-[0.3em] mb-4 px-4 flex items-center">
+        <span class="shrink-0">Connect</span>
+        <div class="ml-4 flex-1 h-px bg-slate-100/50 dark:bg-slate-800/50"></div>
+      </div>
+      <div class="space-y-1">
+        <a href="https://linkedin.com/in/daniel-mao-dmao" target="_blank" rel="noopener noreferrer"
+          class="group flex items-center px-4 py-3 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20 rounded-xl transition-all duration-300">
+          <span class="mr-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          </span>
+          <span class="flex-1">LinkedIn</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <a href="/Daniel_Mao_Resume.pdf" target="_blank" rel="noopener noreferrer"
+          class="group flex items-center px-4 py-3 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20 rounded-xl transition-all duration-300">
+          <span class="mr-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8M16 13H8M16 17H8"/></svg>
+          </span>
+          <span class="flex-1">Resume</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 group-hover:opacity-100 transition-all -translate-x-2 group-hover:translate-x-0"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <a href="mailto:dannymao0711@gmail.com"
+          class="group flex items-center px-4 py-3 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20 rounded-xl transition-all duration-300">
+          <span class="mr-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </span>
+          <span class="flex-1">Email</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MOBILE HEADER ──────────────────────────────────── -->
+  <header class="md:hidden sticky top-0 w-full bg-white/60 dark:bg-slate-900/60 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 p-4 z-40 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <img alt="Daniel Mao" loading="lazy" width="32" height="32"
+        class="w-8 h-8 rounded-lg object-cover" src="/images/avatar.avif"/>
+      <span class="font-bold text-slate-900 dark:text-white">Daniel Mao</span>
+    </div>
+    <div class="flex items-center space-x-2">
+      <button id="theme-toggle-mobile"
+        class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-500 transition-all duration-300 shadow-sm flex items-center justify-center"
+        aria-label="Toggle dark mode">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2m-4.93-7.07-1.41 1.41M6.34 17.66l-1.41 1.41"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="block dark:hidden"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </button>
+      <button id="mobile-menu-btn"
+        class="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── MOBILE MENU DRAWER ────────────────────────────── -->
+  <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="absolute right-0 top-0 h-full w-72 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 p-8 flex flex-col">
+      <button id="mobile-menu-close" class="self-end mb-6 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" aria-label="Close menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="flex items-center gap-3 mb-8">
+        <img alt="Daniel Mao" width="48" height="48" class="w-12 h-12 rounded-xl object-cover" src="/images/avatar.avif"/>
+        <div>
+          <p class="font-black text-slate-900 dark:text-white">Daniel Mao</p>
+          <p class="text-xs text-indigo-500 font-bold uppercase tracking-wider">Software Engineer</p>
+        </div>
+      </div>
+      <div class="space-y-2 flex-1" id="mobile-nav-links">
+        <button data-target="about" class="mobile-nav-btn w-full flex items-center px-4 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 rounded-xl transition-all">About</button>
+        <button data-target="experience" class="mobile-nav-btn w-full flex items-center px-4 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 rounded-xl transition-all">Experience</button>
+        <button data-target="education" class="mobile-nav-btn w-full flex items-center px-4 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 rounded-xl transition-all">Education</button>
+        <button data-target="projects" class="mobile-nav-btn w-full flex items-center px-4 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 rounded-xl transition-all">Projects</button>
+        <button data-target="skills" class="mobile-nav-btn w-full flex items-center px-4 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 rounded-xl transition-all">Skills</button>
+      </div>
+      <div class="border-t border-slate-100 dark:border-slate-800 pt-6 space-y-2">
+        <a href="https://linkedin.com/in/daniel-mao-dmao" target="_blank" class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded-xl transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="/Daniel_Mao_Resume.pdf" target="_blank" class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded-xl transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8l6 6v12a2 2 0 0 1-2 2z"/><path d="M14 2v6h6"/></svg>
+          Resume
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MAIN CONTENT ───────────────────────────────────── -->
+  <main class="flex-1 bg-transparent min-h-screen transition-colors duration-300 flex flex-col md:ml-80" id="main-content">
+    <div class="max-w-5xl xl:max-w-6xl mx-auto px-6 py-12 md:py-24 relative z-10 flex-1 w-full">
+      <div class="space-y-32">
+
+        <!-- ─── ABOUT ─────────────────────────────────────── -->
+        <section id="about" class="scroll-mt-24 section-fade">
+          <div class="relative">
+            <!-- Hero card -->
+            <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-xl overflow-hidden">
+              <div class="h-2 bg-gradient-to-r from-indigo-500 via-blue-500 to-violet-500"></div>
+              <div class="p-8 md:p-12">
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-8">
+                  <div class="relative shrink-0">
+                    <div class="absolute -inset-2 bg-gradient-to-tr from-indigo-500 to-blue-400 rounded-3xl blur-lg opacity-20"></div>
+                    <img alt="Daniel Mao" width="120" height="120"
+                      class="relative w-28 h-28 md:w-36 md:h-36 rounded-3xl object-cover ring-4 ring-white dark:ring-slate-800 shadow-2xl"
+                      src="/images/avatar.avif"/>
+                    <div class="absolute -bottom-2 -right-2 w-6 h-6 bg-emerald-400 rounded-full border-2 border-white dark:border-slate-800 shadow-md"></div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-center gap-3 mb-3">
+                      <p class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tighter">Daniel Mao</p>
+                      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-indigo-400/60 dark:border-indigo-400/50 bg-indigo-500/10 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 text-[0.65rem] font-black uppercase tracking-widest" style="box-shadow:0 0 10px rgba(99,102,241,0.35),inset 0 0 8px rgba(99,102,241,0.1)">
+                        <span class="relative flex h-2 w-2 shrink-0">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                        </span>
+                        Available for New Opportunities
+                      </span>
+                    </div>
+                    <p class="text-lg font-bold text-indigo-600 dark:text-indigo-400 mb-1"><span id="typed-title"></span></p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-medium flex items-center gap-2 mb-4">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                      Annandale, VA
+                    </p>
+                    <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-base max-w-2xl">
+                      Software Engineer with <strong class="text-slate-900 dark:text-white">3+ years of experience</strong> building full-stack applications, AI/ML pipelines, and cloud-native systems. Proficient in Python, PyTorch, JavaScript/TypeScript, FastAPI, React, LangGraph, and AWS. Proven ability to reduce operational overhead by 20–30%, streamline CI/CD pipelines, and deliver scalable solutions. Experienced mentor and collaborative team contributor.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-3">
+                      <a href="https://linkedin.com/in/daniel-mao-dmao" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl transition-all duration-200 shadow-md hover:shadow-indigo-200 dark:hover:shadow-indigo-900/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                        LinkedIn
+                      </a>
+                      <a href="/Daniel_Mao_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold rounded-xl hover:border-indigo-400 hover:text-indigo-600 transition-all duration-200 shadow-sm hover:shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8l6 6v12a2 2 0 0 1-2 2z"/><path d="M14 2v6h6"/><path d="M10 12H8M16 16H8M16 20H8"/></svg>
+                        Resume
+                      </a>
+                      <a href="mailto:dannymao0711@gmail.com"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold rounded-xl hover:border-indigo-400 hover:text-indigo-600 transition-all duration-200 shadow-sm hover:shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        dannymao0711@gmail.com
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick stats -->
+            <div class="mt-6 grid grid-cols-3 gap-4 max-w-lg mx-auto">
+              <div class="bg-white dark:bg-slate-900/60 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-700/60 p-5 text-center shadow-sm">
+                <p class="text-3xl font-black text-indigo-600 dark:text-indigo-400">3+</p>
+                <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">Years Exp.</p>
+              </div>
+              <div class="bg-white dark:bg-slate-900/60 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-700/60 p-5 text-center shadow-sm">
+                <p class="text-3xl font-black text-indigo-600 dark:text-indigo-400">4+</p>
+                <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">Projects</p>
+              </div>
+              <div class="bg-white dark:bg-slate-900/60 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-700/60 p-5 text-center shadow-sm">
+                <p class="text-3xl font-black text-indigo-600 dark:text-indigo-400">93%</p>
+                <p class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wider">ML Accuracy</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── EXPERIENCE ─────────────────────────────────── -->
+        <section id="experience" class="scroll-mt-24 section-fade">
+          <div class="flex items-center gap-4 mb-10">
+            <div class="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-200 dark:shadow-indigo-900/50 shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+            </div>
+            <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Experience</h2>
+          </div>
+
+          <div class="space-y-6">
+
+            <!-- Job 1: SLU Software Engineer -->
+            <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-8 hover:shadow-xl hover:border-indigo-200 dark:hover:border-indigo-700/50 transition-all duration-300">
+              <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center shrink-0 text-indigo-600 dark:text-indigo-400 font-black text-sm border border-indigo-100 dark:border-indigo-800/50">
+                  SLU
+                </div>
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-start justify-between gap-2 mb-1">
+                    <div>
+                      <h3 class="font-black text-slate-900 dark:text-white text-lg tracking-tight">Software Engineer</h3>
+                      <p class="text-sm font-bold text-indigo-600 dark:text-indigo-400">Saint Louis University</p>
+                    </div>
+                    <div class="text-right">
+                      <span class="chip">Jul 2023 – Present</span>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">St. Louis, MO</p>
+                    </div>
+                  </div>
+                  <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Delivered four FastAPI + React applications in bi-weekly sprints, providing tools for 5,000+ faculty and improving departmental efficiency by 20%.</li>
+                    <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Optimized CI/CD pipelines on AWS ECS with CloudWatch, reducing deployment failures by 30% and accelerating delivery cycles.</li>
+                    <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Engineered a LangGraph agent system with human-in-the-loop checks, automating nearly one-third of document processing tasks.</li>
+                    <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Implemented semantic search over 50k+ documents with GPT-4 embeddings, FAISS, and fine-tuned Llama 2, achieving sub-second query responses and 93% relevance.</li>
+                    <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Mentored two junior engineers on FastAPI patterns, agentic AI design, and prompt engineering.</li>
+                  </ul>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">LangGraph</span><span class="chip">AWS ECS</span><span class="chip">GPT-4</span><span class="chip">FAISS</span><span class="chip">Llama 2</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Job 2: SpaceLab ML Intern -->
+            <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-8 hover:shadow-xl hover:border-indigo-200 dark:hover:border-indigo-700/50 transition-all duration-300">
+              <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-900/20 flex items-center justify-center shrink-0 text-violet-600 dark:text-violet-400 font-black text-xs border border-violet-100 dark:border-violet-800/50">
+                  SPC
+                </div>
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-start justify-between gap-2 mb-1">
+                    <div>
+                      <h3 class="font-black text-slate-900 dark:text-white text-lg tracking-tight">Machine Learning Engineer Intern</h3>
+                      <p class="text-sm font-bold text-indigo-600 dark:text-indigo-400">SpaceLab</p>
+                    </div>
+                    <div class="text-right">
+                      <span class="chip">Jun 2022 – Aug 2022</span>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">New York, NY</p>
+                    </div>
+                  </div>
+                  <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Constructed Python ETL pipelines (Lambda, EC2, EventBridge) for NASA TESS data, eliminating 60% of manual preparation effort.</li>
+                    <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Enhanced a PyTorch CNN with additional layers, dropout, and batch normalization, increasing exoplanet detection accuracy from 81% to 93%.</li>
+                    <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Administered 2.3 TB of S3 storage with lifecycle policies, cutting costs by 25% while ensuring data accessibility.</li>
+                  </ul>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="chip">PyTorch</span><span class="chip">Python</span><span class="chip">AWS Lambda</span><span class="chip">AWS S3</span><span class="chip">CNN</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Job 3: SLU Researcher -->
+            <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-8 hover:shadow-xl hover:border-indigo-200 dark:hover:border-indigo-700/50 transition-all duration-300">
+              <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center shrink-0 text-emerald-600 dark:text-emerald-400 font-black text-xs border border-emerald-100 dark:border-emerald-800/50">
+                  SLU
+                </div>
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-start justify-between gap-2 mb-1">
+                    <div>
+                      <h3 class="font-black text-slate-900 dark:text-white text-lg tracking-tight">Undergraduate Student Researcher</h3>
+                      <p class="text-sm font-bold text-indigo-600 dark:text-indigo-400">Saint Louis University</p>
+                    </div>
+                    <div class="text-right">
+                      <span class="chip">Jul 2021 – May 2023</span>
+                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">St. Louis, MO</p>
+                    </div>
+                  </div>
+                  <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Designed reproducible ML experiment pipelines evaluating dropout, weight decay, and differential privacy (ε=3.0).</li>
+                    <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Developed a Streamlit dashboard for membership inference auditing, adopted by five researchers and cited in two grant proposals.</li>
+                    <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Detected 12–18% training data leakage in medical and CIFAR-10 models, informing the team's privacy mitigation strategy.</li>
+                  </ul>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="chip">ML Privacy</span><span class="chip">Streamlit</span><span class="chip">scikit-learn</span><span class="chip">PyTorch</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ─── EDUCATION ──────────────────────────────────── -->
+        <section id="education" class="scroll-mt-24 section-fade">
+          <div class="flex items-center gap-4 mb-10">
+            <div class="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-200 dark:shadow-indigo-900/50 shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+            </div>
+            <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Education</h2>
+          </div>
+
+          <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-8 hover:shadow-xl transition-all duration-300">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-6">
+              <div class="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center shrink-0 text-indigo-700 dark:text-indigo-300 font-black text-xs border border-indigo-100 dark:border-indigo-800/50 text-center leading-tight p-1">
+                SLU
+              </div>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-black text-slate-900 dark:text-white text-xl tracking-tight">Saint Louis University</h3>
+                    <p class="text-base font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">Bachelor of Science, Computer Science</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="chip">2019 – 2023</span>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">St. Louis, MO</p>
+                  </div>
+                </div>
+                <div class="mt-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-700/50">
+                  <p class="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Relevant Coursework</p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="chip">Artificial Intelligence</span>
+                    <span class="chip">Data Structures & Algorithms</span>
+                    <span class="chip">Operating Systems</span>
+                    <span class="chip">Compiler Theory</span>
+                    <span class="chip">Human-Centered Design</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── PROJECTS ───────────────────────────────────── -->
+        <section id="projects" class="scroll-mt-24 section-fade">
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-200 dark:shadow-indigo-900/50 shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+            </div>
+            <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Projects</h2>
+          </div>
+
+          <!-- Filter bar -->
+          <div class="flex flex-wrap gap-2 mb-8" id="project-filters" role="group" aria-label="Filter projects by technology">
+            <button class="filter-btn active" data-filter="all">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M7 12h10M11 18h2"/></svg>
+              All
+            </button>
+            <button class="filter-btn" data-filter="aws">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              AWS
+            </button>
+            <button class="filter-btn" data-filter="react">React</button>
+            <button class="filter-btn" data-filter="python">Python</button>
+            <button class="filter-btn" data-filter="go">Go</button>
+            <button class="filter-btn" data-filter="aiml">AI / ML</button>
+            <button class="filter-btn" data-filter="kafka">Kafka</button>
+            <button class="filter-btn" data-filter="nextjs">Next.js</button>
+          </div>
+
+          <!-- No-match message -->
+          <p id="no-projects-msg" class="hidden text-center text-slate-400 dark:text-slate-500 text-sm font-medium py-8">No projects match this filter.</p>
+
+          <div class="grid md:grid-cols-2 gap-6" id="projects-grid">
+
+            <!-- StreamFlow -->
+            <div class="project-card bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-7 hover:shadow-xl hover:border-indigo-200 dark:hover:border-indigo-700/50 transition-all duration-300 flex flex-col"
+              data-tags="go,kafka,aws,react">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <h3 class="font-black text-slate-900 dark:text-white text-lg tracking-tight">StreamFlow</h3>
+                  <p class="text-xs text-indigo-500 dark:text-indigo-400 font-bold mt-0.5">Jun 2025 – Mar 2026</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-800/40">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </div>
+              </div>
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Architected Go 1.21 + Java 17 streaming platform handling 100k+ IoT events/min, reducing alert latency from 5s to &lt;500ms.</li>
+                <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Integrated React monitoring dashboard, cutting mean time to detect anomalies by 35%.</li>
+                <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Configured AWS EKS with horizontal pod autoscaling and automated CI/CD pipelines.</li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Go</span><span class="chip">Java 17</span><span class="chip">Kafka</span><span class="chip">AWS EKS</span><span class="chip">React</span>
+              </div>
+            </div>
+
+            <!-- Research Collab -->
+            <div class="project-card bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-7 hover:shadow-xl hover:border-indigo-200 dark:hover:border-indigo-700/50 transition-all duration-300 flex flex-col"
+              data-tags="nextjs,nodejs,aws">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <h3 class="font-black text-slate-900 dark:text-white text-lg tracking-tight">Research Collab</h3>
+                  <p class="text-xs text-indigo-500 dark:text-indigo-400 font-bold mt-0.5">Sep 2024 – Feb 2025</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-900/20 flex items-center justify-center shrink-0 border border-violet-100 dark:border-violet-800/40">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+              </div>
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Implemented Node.js 20 + Next.js 14 collaboration tool with live cursors and operational transforms for 30+ researchers.</li>
+                <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Streamlined email workflows, reducing back-and-forth by 40% while maintaining 99.5% uptime with ECS auto-scaling.</li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Next.js 14</span><span class="chip">Node.js</span><span class="chip">AWS ECS</span><span class="chip">WebSockets</span>
+              </div>
+            </div>
+
+            <!-- Semantic Document Search Agent -->
+            <div class="project-card bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-7 hover:shadow-xl hover:border-indigo-200 dark:hover:border-indigo-700/50 transition-all duration-300 flex flex-col"
+              data-tags="python,aiml,react,faiss,gpt4,llama">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <h3 class="font-black text-slate-900 dark:text-white text-lg tracking-tight">Semantic Document Search Agent</h3>
+                  <p class="text-xs text-indigo-500 dark:text-indigo-400 font-bold mt-0.5">Feb 2024 – Jun 2024</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center shrink-0 border border-emerald-100 dark:border-emerald-800/40">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+                </div>
+              </div>
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Developed Python/FAISS retrieval pipeline delivering sub-second responses for 50k+ documents.</li>
+                <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Incorporated human-in-the-loop feedback in React frontend to improve reranking with Llama 2.</li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Python</span><span class="chip">FAISS</span><span class="chip">Llama 2</span><span class="chip">React</span><span class="chip">GPT-4</span>
+              </div>
+            </div>
+
+            <!-- ML Privacy Audit Dashboard -->
+            <div class="project-card bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-7 hover:shadow-xl hover:border-indigo-200 dark:hover:border-indigo-700/50 transition-all duration-300 flex flex-col"
+              data-tags="python,aiml,streamlit,pytorch,sklearn">
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <h3 class="font-black text-slate-900 dark:text-white text-lg tracking-tight">ML Privacy Audit Dashboard</h3>
+                  <p class="text-xs text-indigo-500 dark:text-indigo-400 font-bold mt-0.5">Jan 2023 – Mar 2023</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center shrink-0 border border-amber-100 dark:border-amber-800/40">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+              </div>
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+                <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Constructed interactive Streamlit dashboard evaluating defenses (dropout, weight decay, DP) against membership inference attacks.</li>
+                <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-1">▸</span>Supported two research grants; adopted by five researchers for ongoing privacy evaluation work.</li>
+              </ul>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span class="chip">Streamlit</span><span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">Differential Privacy</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ─── SKILLS ─────────────────────────────────────── -->
+        <section id="skills" class="scroll-mt-24 section-fade">
+          <div class="flex items-center gap-4 mb-10">
+            <div class="w-10 h-10 rounded-2xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-200 dark:shadow-indigo-900/50 shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+            </div>
+            <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Skills</h2>
+          </div>
+
+          <!-- ── Proficiency rings ─────────────────────────── -->
+          <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-7 mb-6" id="skill-rings-card">
+            <p class="text-xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-7">Core Proficiencies</p>
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-x-4 gap-y-8" id="skill-rings-grid">
+
+              <!-- Python 100% -->
+              <div class="skill-ring-wrap flex flex-col items-center gap-2.5">
+                <div class="skill-ring-container relative w-16 h-16">
+                  <svg viewBox="0 0 64 64" class="w-full h-full -rotate-90" aria-hidden="true">
+                    <defs><linearGradient id="gr-py" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-track"/>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-fill" stroke="url(#gr-py)" stroke-dasharray="163.4" stroke-dashoffset="0" style="filter:drop-shadow(0 0 5px rgba(99,102,241,0.6))"/>
+                  </svg>
+                  <span class="skill-pct absolute inset-0 flex items-center justify-center text-xs font-black text-slate-900 dark:text-white">100%</span>
+                </div>
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400 text-center leading-tight">Python</span>
+              </div>
+
+              <!-- TypeScript 100% -->
+              <div class="skill-ring-wrap flex flex-col items-center gap-2.5">
+                <div class="skill-ring-container relative w-16 h-16">
+                  <svg viewBox="0 0 64 64" class="w-full h-full -rotate-90" aria-hidden="true">
+                    <defs><linearGradient id="gr-ts" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-track"/>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-fill" stroke="url(#gr-ts)" stroke-dasharray="163.4" stroke-dashoffset="0" style="filter:drop-shadow(0 0 5px rgba(59,130,246,0.6))"/>
+                  </svg>
+                  <span class="skill-pct absolute inset-0 flex items-center justify-center text-xs font-black text-slate-900 dark:text-white">100%</span>
+                </div>
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400 text-center leading-tight">TypeScript</span>
+              </div>
+
+              <!-- JavaScript 100% -->
+              <div class="skill-ring-wrap flex flex-col items-center gap-2.5">
+                <div class="skill-ring-container relative w-16 h-16">
+                  <svg viewBox="0 0 64 64" class="w-full h-full -rotate-90" aria-hidden="true">
+                    <defs><linearGradient id="gr-js" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-track"/>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-fill" stroke="url(#gr-js)" stroke-dasharray="163.4" stroke-dashoffset="0" style="filter:drop-shadow(0 0 5px rgba(245,158,11,0.6))"/>
+                  </svg>
+                  <span class="skill-pct absolute inset-0 flex items-center justify-center text-xs font-black text-slate-900 dark:text-white">100%</span>
+                </div>
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400 text-center leading-tight">JavaScript</span>
+              </div>
+
+              <!-- React / Next 100% -->
+              <div class="skill-ring-wrap flex flex-col items-center gap-2.5">
+                <div class="skill-ring-container relative w-16 h-16">
+                  <svg viewBox="0 0 64 64" class="w-full h-full -rotate-90" aria-hidden="true">
+                    <defs><linearGradient id="gr-react" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-track"/>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-fill" stroke="url(#gr-react)" stroke-dasharray="163.4" stroke-dashoffset="0" style="filter:drop-shadow(0 0 5px rgba(6,182,212,0.6))"/>
+                  </svg>
+                  <span class="skill-pct absolute inset-0 flex items-center justify-center text-xs font-black text-slate-900 dark:text-white">100%</span>
+                </div>
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400 text-center leading-tight">React / Next</span>
+              </div>
+
+              <!-- Go 82% -->
+              <div class="skill-ring-wrap flex flex-col items-center gap-2.5">
+                <div class="skill-ring-container relative w-16 h-16">
+                  <svg viewBox="0 0 64 64" class="w-full h-full -rotate-90" aria-hidden="true">
+                    <defs><linearGradient id="gr-go" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-track"/>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-fill" stroke="url(#gr-go)" stroke-dasharray="163.4" stroke-dashoffset="29.4" style="filter:drop-shadow(0 0 5px rgba(16,185,129,0.6))"/>
+                  </svg>
+                  <span class="skill-pct absolute inset-0 flex items-center justify-center text-xs font-black text-slate-900 dark:text-white">82%</span>
+                </div>
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400 text-center leading-tight">Go</span>
+              </div>
+
+              <!-- AWS 87% -->
+              <div class="skill-ring-wrap flex flex-col items-center gap-2.5">
+                <div class="skill-ring-container relative w-16 h-16">
+                  <svg viewBox="0 0 64 64" class="w-full h-full -rotate-90" aria-hidden="true">
+                    <defs><linearGradient id="gr-aws" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f97316"/></linearGradient></defs>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-track"/>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-fill" stroke="url(#gr-aws)" stroke-dasharray="163.4" stroke-dashoffset="21.2" style="filter:drop-shadow(0 0 5px rgba(249,115,22,0.6))"/>
+                  </svg>
+                  <span class="skill-pct absolute inset-0 flex items-center justify-center text-xs font-black text-slate-900 dark:text-white">87%</span>
+                </div>
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400 text-center leading-tight">AWS</span>
+              </div>
+
+              <!-- Docker / K8s 84% -->
+              <div class="skill-ring-wrap flex flex-col items-center gap-2.5">
+                <div class="skill-ring-container relative w-16 h-16">
+                  <svg viewBox="0 0 64 64" class="w-full h-full -rotate-90" aria-hidden="true">
+                    <defs><linearGradient id="gr-docker" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#c084fc"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-track"/>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-fill" stroke="url(#gr-docker)" stroke-dasharray="163.4" stroke-dashoffset="26.1" style="filter:drop-shadow(0 0 5px rgba(139,92,246,0.6))"/>
+                  </svg>
+                  <span class="skill-pct absolute inset-0 flex items-center justify-center text-xs font-black text-slate-900 dark:text-white">84%</span>
+                </div>
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400 text-center leading-tight">Docker / K8s</span>
+              </div>
+
+              <!-- AI / ML 83% -->
+              <div class="skill-ring-wrap flex flex-col items-center gap-2.5">
+                <div class="skill-ring-container relative w-16 h-16">
+                  <svg viewBox="0 0 64 64" class="w-full h-full -rotate-90" aria-hidden="true">
+                    <defs><linearGradient id="gr-ml" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-track"/>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-fill" stroke="url(#gr-ml)" stroke-dasharray="163.4" stroke-dashoffset="27.8" style="filter:drop-shadow(0 0 5px rgba(236,72,153,0.6))"/>
+                  </svg>
+                  <span class="skill-pct absolute inset-0 flex items-center justify-center text-xs font-black text-slate-900 dark:text-white">83%</span>
+                </div>
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400 text-center leading-tight">AI / ML</span>
+              </div>
+
+              <!-- SQL / DB 88% -->
+              <div class="skill-ring-wrap flex flex-col items-center gap-2.5">
+                <div class="skill-ring-container relative w-16 h-16">
+                  <svg viewBox="0 0 64 64" class="w-full h-full -rotate-90" aria-hidden="true">
+                    <defs><linearGradient id="gr-sql" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#14b8a6"/></linearGradient></defs>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-track"/>
+                    <circle cx="32" cy="32" r="26" stroke-width="5" fill="none" class="skill-fill" stroke="url(#gr-sql)" stroke-dasharray="163.4" stroke-dashoffset="19.6" style="filter:drop-shadow(0 0 5px rgba(20,184,166,0.6))"/>
+                  </svg>
+                  <span class="skill-pct absolute inset-0 flex items-center justify-center text-xs font-black text-slate-900 dark:text-white">88%</span>
+                </div>
+                <span class="text-xs font-bold text-slate-600 dark:text-slate-400 text-center leading-tight">SQL / DB</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ── Category chips grid ─────────────────────────── -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+            <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-6 hover:shadow-xl transition-all duration-300">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <h3 class="font-black text-slate-900 dark:text-white text-sm uppercase tracking-wider">Languages</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="chip">Python 3.9+</span>
+                <span class="chip">JavaScript (ES6+)</span>
+                <span class="chip">TypeScript 4.x</span>
+                <span class="chip">Go 1.21+</span>
+                <span class="chip">Java 17+</span>
+                <span class="chip">SQL (ANSI)</span>
+                <span class="chip">C++17</span>
+              </div>
+            </div>
+
+            <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-6 hover:shadow-xl transition-all duration-300">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg>
+                </div>
+                <h3 class="font-black text-slate-900 dark:text-white text-sm uppercase tracking-wider">Frontend & Backend</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="chip">React 16+</span>
+                <span class="chip">Next.js 12+</span>
+                <span class="chip">FastAPI</span>
+                <span class="chip">Node.js 18+</span>
+                <span class="chip">Spring Boot 3</span>
+                <span class="chip">REST APIs</span>
+                <span class="chip">GraphQL</span>
+                <span class="chip">gRPC</span>
+              </div>
+            </div>
+
+            <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-6 hover:shadow-xl transition-all duration-300">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-8 h-8 rounded-xl bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                <h3 class="font-black text-slate-900 dark:text-white text-sm uppercase tracking-wider">Cloud & DevOps</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="chip">AWS ECS/EKS</span>
+                <span class="chip">AWS Lambda</span>
+                <span class="chip">AWS S3</span>
+                <span class="chip">CloudWatch</span>
+                <span class="chip">Docker</span>
+                <span class="chip">Kubernetes</span>
+                <span class="chip">GitHub Actions</span>
+                <span class="chip">Prometheus</span>
+                <span class="chip">Grafana</span>
+              </div>
+            </div>
+
+            <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-6 hover:shadow-xl transition-all duration-300">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-8 h-8 rounded-xl bg-violet-50 dark:bg-violet-900/20 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 2a4 4 0 0 1 4 4"/><path d="M12 2v4"/><path d="M22 12h-4"/></svg>
+                </div>
+                <h3 class="font-black text-slate-900 dark:text-white text-sm uppercase tracking-wider">AI / ML</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="chip">PyTorch 2.x</span>
+                <span class="chip">LangGraph</span>
+                <span class="chip">FAISS</span>
+                <span class="chip">GPT-4</span>
+                <span class="chip">Llama fine-tuning</span>
+                <span class="chip">scikit-learn</span>
+                <span class="chip">Human-in-the-Loop AI</span>
+              </div>
+            </div>
+
+            <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-3xl border border-slate-200/60 dark:border-slate-700/60 shadow-lg p-6 hover:shadow-xl transition-all duration-300">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+                </div>
+                <h3 class="font-black text-slate-900 dark:text-white text-sm uppercase tracking-wider">Data & Practices</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="chip">Kafka</span>
+                <span class="chip">PostgreSQL</span>
+                <span class="chip">Agile/Scrum</span>
+                <span class="chip">CI/CD</span>
+                <span class="chip">Mentoring</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="section-fade mt-16 relative overflow-hidden">
+
+          <!-- Top glow divider -->
+          <div class="relative h-px mb-12">
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-indigo-500/60 to-transparent"></div>
+            <div class="absolute inset-0 blur-sm bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent"></div>
+          </div>
+
+          <!-- Main footer content -->
+          <div class="max-w-4xl mx-auto px-6 pb-12 text-center">
+
+            <!-- Name + tagline -->
+            <div class="mb-8">
+              <p class="text-2xl font-black tracking-tight bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-400 bg-clip-text text-transparent mb-1">Daniel Mao</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest font-semibold">Software Engineer · Full-Stack · AI/ML</p>
+            </div>
+
+            <!-- Nav shortcut links -->
+            <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-10 text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+              <a href="#about"       class="hover:text-indigo-400 transition-colors duration-200">About</a>
+              <a href="#experience"  class="hover:text-indigo-400 transition-colors duration-200">Experience</a>
+              <a href="#projects"    class="hover:text-indigo-400 transition-colors duration-200">Projects</a>
+              <a href="#skills"      class="hover:text-indigo-400 transition-colors duration-200">Skills</a>
+              <a href="#education"   class="hover:text-indigo-400 transition-colors duration-200">Education</a>
+              <a href="#contact"     class="hover:text-indigo-400 transition-colors duration-200">Contact</a>
+            </nav>
+
+            <!-- Social / contact icon links -->
+            <div class="flex justify-center gap-5 mb-10">
+
+              <!-- Email -->
+              <a href="mailto:dannymao0711@gmail.com" title="Email"
+                 class="footer-icon-btn group"
+                 onmouseenter="this.style.boxShadow='0 0 0 2px #6366f1, 0 0 18px rgba(99,102,241,0.35)'"
+                 onmouseleave="this.style.boxShadow='none'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </a>
+
+              <!-- Phone -->
+              <a href="tel:+19457660685" title="Phone"
+                 class="footer-icon-btn group"
+                 onmouseenter="this.style.boxShadow='0 0 0 2px #6366f1, 0 0 18px rgba(99,102,241,0.35)'"
+                 onmouseleave="this.style.boxShadow='none'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.14 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 5.61 5.61l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </a>
+
+              <!-- LinkedIn -->
+              <a href="https://linkedin.com/in/daniel-mao-dmao" target="_blank" rel="noopener" title="LinkedIn"
+                 class="footer-icon-btn group"
+                 onmouseenter="this.style.boxShadow='0 0 0 2px #6366f1, 0 0 18px rgba(99,102,241,0.35)'"
+                 onmouseleave="this.style.boxShadow='none'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </a>
+
+              <!-- Resume -->
+              <a href="Daniel_Mao_Resume.pdf" download title="Download Resume"
+                 class="footer-icon-btn group"
+                 onmouseenter="this.style.boxShadow='0 0 0 2px #8b5cf6, 0 0 18px rgba(139,92,246,0.35)'"
+                 onmouseleave="this.style.boxShadow='none'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </a>
+
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-slate-800/60 dark:border-slate-700/40">
+              <p class="text-xs text-slate-500 dark:text-slate-600 font-medium">
+                Built with <span class="text-rose-400">♥</span> by Daniel Mao &nbsp;·&nbsp; <span id="footer-year"></span>
+              </p>
+              <p class="text-xs text-slate-600 dark:text-slate-700">
+                Annandale, VA &nbsp;·&nbsp; Open to remote &amp; hybrid roles
+              </p>
+              <!-- Back to top -->
+              <button onclick="window.scrollTo({top:0,behavior:'smooth'})"
+                class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-400 transition-colors duration-200 group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:-translate-y-0.5 transition-transform duration-200"><path d="m18 15-6-6-6 6"/></svg>
+                Back to top
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Subtle bottom glow -->
+          <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-24 bg-indigo-600/10 blur-3xl pointer-events-none rounded-full"></div>
+
+        </footer>
+
+        <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // ─── Scroll progress bar ────────────────────────────────────────
+  const scrollBar = document.getElementById('scroll-bar');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    scrollBar.style.transform = `scaleX(${scrolled / total})`;
+  });
+
+  // ─── Theme toggle ────────────────────────────────────────────────
+  function toggleTheme() {
+    const html = document.documentElement;
+    if (html.classList.contains('dark')) {
+      html.classList.remove('dark');
+      html.classList.add('light');
+      localStorage.setItem('dm-color-scheme', 'light');
+    } else {
+      html.classList.remove('light');
+      html.classList.add('dark');
+      localStorage.setItem('dm-color-scheme', 'dark');
+    }
+  }
+  document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+  document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+
+  // ─── Mobile menu ─────────────────────────────────────────────────
+  const mobileMenu = document.getElementById('mobile-menu');
+  document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+  document.getElementById('mobile-menu-close').addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+  });
+  mobileMenu.addEventListener('click', (e) => {
+    if (e.target === mobileMenu) mobileMenu.classList.add('hidden');
+  });
+
+  // ─── Navigation ──────────────────────────────────────────────────
+  function scrollToSection(target) {
+    const el = document.getElementById(target);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      mobileMenu.classList.add('hidden');
+    }
+  }
+
+  document.querySelectorAll('#nav-links .nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      scrollToSection(btn.dataset.target);
+    });
+  });
+
+  document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      scrollToSection(btn.dataset.target);
+    });
+  });
+
+  // ─── Active nav highlight on scroll ─────────────────────────────
+  const sections = ['about', 'experience', 'education', 'projects', 'skills'];
+  const navBtns = document.querySelectorAll('#nav-links .nav-btn');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navBtns.forEach(btn => {
+          if (btn.dataset.target === id) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+
+  // ─── Section fade-in on scroll ───────────────────────────────────
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.section-fade').forEach(el => {
+    fadeObserver.observe(el);
+  });
+
+  // ─── Sidebar anchor links ────────────────────────────────────────
+  document.querySelector('aside a[href="#about"]')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    scrollToSection('about');
+  });
+
+  // ─── Typewriter effect ───────────────────────────────────────────
+  (function() {
+    const el = document.getElementById('typed-title');
+    if (!el) return;
+
+    const phrases = [
+      'Software Engineer',
+      'Full-Stack Developer',
+      'AI/ML Engineer',
+      'Cloud Architect',
+    ];
+
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+    let pause = false;
+
+    function tick() {
+      const current = phrases[phraseIdx];
+
+      if (!deleting) {
+        el.textContent = current.slice(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          // finished typing — pause before deleting
+          pause = true;
+          setTimeout(() => { pause = false; deleting = true; tick(); }, 1800);
+          return;
+        }
+      } else {
+        el.textContent = current.slice(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          deleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+          setTimeout(tick, 400);
+          return;
+        }
+      }
+
+      const speed = deleting ? 45 : 85;
+      setTimeout(tick, speed);
+    }
+
+    // small initial delay so the page has settled
+    setTimeout(tick, 600);
+  })();
+
+  // ─── Three.js 3D background ──────────────────────────────────────
+  (function() {
+    if (typeof THREE === 'undefined') return;
+
+    const canvas   = document.getElementById('bg-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene  = new THREE.Scene();
+    scene.fog    = new THREE.FogExp2(0x000510, 0.013);
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 150);
+    camera.position.z = 8;
+
+    // ── 1. Star field with vertex colors ─────────────────
+    const STARS = 1200;
+    const starPos = new Float32Array(STARS * 3);
+    const starCol = new Float32Array(STARS * 3);
+    const SC = [[1,1,1],[0.8,0.85,1],[0.7,0.6,1],[0.5,0.9,1]];
+    for (let i = 0; i < STARS; i++) {
+      starPos[i*3]   = (Math.random()-0.5)*85;
+      starPos[i*3+1] = (Math.random()-0.5)*85;
+      starPos[i*3+2] = (Math.random()-0.5)*85;
+      const c = SC[Math.floor(Math.random()*SC.length)];
+      const b = 0.5 + Math.random()*0.5;
+      starCol[i*3]=c[0]*b; starCol[i*3+1]=c[1]*b; starCol[i*3+2]=c[2]*b;
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    starGeo.setAttribute('color',    new THREE.BufferAttribute(starCol, 3));
+    const starMat = new THREE.PointsMaterial({
+      size: 0.038, vertexColors: true, transparent: true, opacity: 0.7,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    });
+    scene.add(new THREE.Points(starGeo, starMat));
+
+    // ── 2. Nebula glow spheres ────────────────────────────
+    const NDEFS = [
+      { p: [-3, 1,-8],  r:5, c:0x4f46e5, op:0.07 },
+      { p: [ 4,-2,-10], r:7, c:0x7c3aed, op:0.05 },
+      { p: [ 0, 3,-12], r:8, c:0x0891b2, op:0.04 },
+      { p: [-6,-1,-9],  r:4, c:0x6366f1, op:0.08 },
+      { p: [ 5, 2,-11], r:6, c:0xa855f7, op:0.05 },
+    ];
+    const nebulas = NDEFS.map(d => {
+      const mat = new THREE.MeshBasicMaterial({
+        color: d.c, transparent: true, opacity: d.op,
+        side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
+      });
+      const m = new THREE.Mesh(new THREE.SphereGeometry(d.r, 8, 8), mat);
+      m.position.set(...d.p);
+      m.userData.baseOp = d.op;
+      scene.add(m);
+      return m;
+    });
+
+    // ── 3. Galaxy spiral (2 arms, 500 pts) ───────────────
+    const SPIRAL = 500;
+    const spPos = new Float32Array(SPIRAL * 3);
+    const spCol = new Float32Array(SPIRAL * 3);
+    const GCOLS = [[0.51,0.40,0.97],[0.51,0.72,0.99],[0.40,0.91,0.97],[0.66,0.47,0.99]];
+    for (let i = 0; i < SPIRAL; i++) {
+      const arm   = i % 2;
+      const angle = (i / SPIRAL) * Math.PI * 6 + arm * Math.PI;
+      const r     = 2 + (i / SPIRAL) * 12 + (Math.random()-0.5)*2;
+      spPos[i*3]   = Math.cos(angle)*r + (Math.random()-0.5)*0.9;
+      spPos[i*3+1] = (Math.random()-0.5)*3;
+      spPos[i*3+2] = Math.sin(angle)*r*0.4 + (Math.random()-0.5)*0.9 - 4;
+      const c = GCOLS[Math.floor(Math.random()*GCOLS.length)];
+      const b = 0.6 + Math.random()*0.4;
+      spCol[i*3]=c[0]*b; spCol[i*3+1]=c[1]*b; spCol[i*3+2]=c[2]*b;
+    }
+    const spGeo = new THREE.BufferGeometry();
+    spGeo.setAttribute('position', new THREE.BufferAttribute(spPos, 3));
+    spGeo.setAttribute('color',    new THREE.BufferAttribute(spCol, 3));
+    const spMat = new THREE.PointsMaterial({
+      size: 0.085, vertexColors: true, transparent: true, opacity: 0.78,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    });
+    const spiralPts = new THREE.Points(spGeo, spMat);
+    scene.add(spiralPts);
+
+    // ── 4. Cyan near-field accent ─────────────────────────
+    const NEAR = 120;
+    const nearPos = new Float32Array(NEAR * 3);
+    for (let i = 0; i < NEAR*3; i++) nearPos[i] = (Math.random()-0.5)*24;
+    const nearGeo = new THREE.BufferGeometry();
+    nearGeo.setAttribute('position', new THREE.BufferAttribute(nearPos, 3));
+    const nearMat = new THREE.PointsMaterial({
+      color: 0x67e8f9, size: 0.14, transparent: true, opacity: 0.62,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    });
+    const nearPts = new THREE.Points(nearGeo, nearMat);
+    scene.add(nearPts);
+
+    // ── 5. Aurora ribbons ─────────────────────────────────
+    const ADEFS = [
+      { x:-4, y: 3, z:-5, w:13, h:4,   c:0x4f46e5, op:0.07, spd:0.30 },
+      { x: 3, y: 5, z:-6, w:11, h:3,   c:0x06b6d4, op:0.06, spd:-0.40 },
+      { x:-1, y:-3, z:-7, w:15, h:3.5, c:0x7c3aed, op:0.05, spd:0.25 },
+    ];
+    const auroras = ADEFS.map(d => {
+      const mat = new THREE.MeshBasicMaterial({
+        color: d.c, transparent: true, opacity: d.op,
+        side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false,
+      });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(d.w, d.h), mat);
+      m.position.set(d.x, d.y, d.z);
+      m.rotation.x = Math.PI / 4;
+      m.userData.spd = d.spd;
+      m.userData.baseOp = d.op;
+      scene.add(m);
+      return m;
+    });
+
+    // ── 6. Wireframe shapes (18) ──────────────────────────
+    const shapes = [];
+    const SDEFS = [
+      { g: s => new THREE.IcosahedronGeometry(s, 0), c: 0x6366f1 },
+      { g: s => new THREE.OctahedronGeometry(s, 0),  c: 0x818cf8 },
+      { g: s => new THREE.TetrahedronGeometry(s, 0), c: 0xa5b4fc },
+      { g: s => new THREE.IcosahedronGeometry(s, 1), c: 0x4f46e5 },
+      { g: s => new THREE.OctahedronGeometry(s, 1),  c: 0x8b5cf6 },
+      { g: s => new THREE.TetrahedronGeometry(s, 0), c: 0x67e8f9 },
+    ];
+    for (let i = 0; i < 18; i++) {
+      const d = SDEFS[i % SDEFS.length];
+      const size = 0.18 + Math.random() * 0.62;
+      const mat  = new THREE.MeshBasicMaterial({
+        color: d.c, wireframe: true, transparent: true,
+        opacity: 0.07 + Math.random() * 0.17,
+        blending: THREE.AdditiveBlending, depthWrite: false,
+      });
+      const mesh = new THREE.Mesh(d.g(size), mat);
+      mesh.position.set(
+        (Math.random()-0.5)*26, (Math.random()-0.5)*16, (Math.random()-0.5)*8-1
+      );
+      mesh.userData.rx    = (Math.random()-0.5)*0.009;
+      mesh.userData.ry    = (Math.random()-0.5)*0.009;
+      mesh.userData.rz    = (Math.random()-0.5)*0.004;
+      mesh.userData.fy    = 0.0006 + Math.random()*0.002;
+      mesh.userData.fOff  = Math.random()*Math.PI*2;
+      mesh.userData.baseY = mesh.position.y;
+      mesh.userData.baseOp= mat.opacity;
+      shapes.push(mesh);
+      scene.add(mesh);
+    }
+
+    // ── 7. Five torus rings ───────────────────────────────
+    const RINGS = [
+      { r:2.0, tube:0.014, c:0x6366f1, op:0.28, rx:Math.PI/2.8, rz:0,           spd: 0.003  },
+      { r:3.3, tube:0.009, c:0x8b5cf6, op:0.16, rx:Math.PI/3.5, rz:Math.PI/6,   spd:-0.002  },
+      { r:5.2, tube:0.006, c:0x38bdf8, op:0.11, rx:Math.PI/2,   rz:Math.PI/4,   spd: 0.0015 },
+      { r:1.1, tube:0.019, c:0xa78bfa, op:0.34, rx:Math.PI/4,   rz:Math.PI/3,   spd:-0.005  },
+      { r:7.2, tube:0.005, c:0x06b6d4, op:0.09, rx:Math.PI/1.8, rz:Math.PI/5,   spd: 0.001  },
+    ];
+    const toruses = RINGS.map(d => {
+      const mat = new THREE.MeshBasicMaterial({
+        color: d.c, transparent: true, opacity: d.op,
+        blending: THREE.AdditiveBlending, depthWrite: false,
+      });
+      const m = new THREE.Mesh(new THREE.TorusGeometry(d.r, d.tube, 12, 100), mat);
+      m.rotation.x = d.rx; m.rotation.z = d.rz;
+      m.userData.spd = d.spd;
+      scene.add(m);
+      return m;
+    });
+
+    // ── 8. Shooting stars (multi-color) ───────────────────
+    const shooters = [];
+    const SCOLS = [0xffffff, 0xa5b4fc, 0x67e8f9, 0xfde68a, 0xf9a8d4];
+    function spawnShooter() {
+      const len = 2.2 + Math.random()*3.5;
+      const ang = Math.PI*(0.2 + Math.random()*0.6);
+      const sx  = (Math.random()-0.5)*32;
+      const sy  = 6 + Math.random()*9;
+      const sz  = (Math.random()-0.5)*4;
+      const col = SCOLS[Math.floor(Math.random()*SCOLS.length)];
+      const mat = new THREE.LineBasicMaterial({
+        color: col, transparent: true, opacity: 0.92,
+        blending: THREE.AdditiveBlending, depthWrite: false,
+      });
+      const pts = [
+        new THREE.Vector3(sx, sy, sz),
+        new THREE.Vector3(sx + Math.cos(ang)*len, sy - Math.sin(ang)*len, sz),
+      ];
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat);
+      scene.add(line);
+      const spd = 0.17 + Math.random()*0.13;
+      shooters.push({ line, mat, vx: Math.cos(ang)*spd, vy: -Math.sin(ang)*spd, life: 1.0 });
+    }
+    let nextShot = 55 + Math.random()*100;
+
+    // ── Mouse / gyro input ────────────────────────────────
+    // mx, my are normalised -1..1 (mouse) or gyro-derived
+    let mx = 0, my = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx =  (e.clientX / window.innerWidth  - 0.5) * 2;
+      my = -(e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    // Gyroscope for mobile (requires user gesture on iOS)
+    if (window.DeviceOrientationEvent) {
+      window.addEventListener('deviceorientation', e => {
+        // gamma = left-right tilt (-90..90), beta = front-back tilt (-180..180)
+        if (e.gamma !== null) mx = Math.max(-1, Math.min(1, e.gamma / 30));
+        if (e.beta  !== null) my = Math.max(-1, Math.min(1, (e.beta - 30) / 40));
+      });
+    }
+
+    // Per-layer smoothed targets — each eases at a different rate
+    // Layer 0 = deepest/slowest, Layer 4 = nearest/fastest
+    const layers = [
+      { tx:0, ty:0, ease:0.018, strength:{ x:0.15, y:0.10 } }, // stars (far)
+      { tx:0, ty:0, ease:0.022, strength:{ x:0.35, y:0.22 } }, // nebulas
+      { tx:0, ty:0, ease:0.028, strength:{ x:0.60, y:0.38 } }, // spiral
+      { tx:0, ty:0, ease:0.038, strength:{ x:1.10, y:0.70 } }, // near particles
+      { tx:0, ty:0, ease:0.055, strength:{ x:1.80, y:1.10 } }, // shapes / camera
+    ];
+
+    // Each wireframe shape stores its depth factor once
+    shapes.forEach(m => {
+      // Z ranges roughly -5..3; map to 0 (far)..1 (near)
+      m.userData.depthFactor = THREE.MathUtils.clamp((m.position.z + 5) / 8, 0, 1);
+      m.userData.baseX = m.position.x;
+    });
+
+    // ── Resize ────────────────────────────────────────────
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // ── Theme-aware colors ────────────────────────────────
+    function updateColors() {
+      const dark = document.documentElement.classList.contains('dark');
+      starMat.opacity   = dark ? 0.70 : 0.20;
+      spMat.opacity     = dark ? 0.78 : 0.28;
+      nearMat.opacity   = dark ? 0.62 : 0.18;
+      nebulas.forEach(n => { n.material.opacity = dark ? n.userData.baseOp : n.userData.baseOp * 0.35; });
+      auroras.forEach(a => { a.material.opacity = dark ? a.userData.baseOp : a.userData.baseOp * 0.28; });
+    }
+    updateColors();
+    ['theme-toggle','theme-toggle-mobile'].forEach(id =>
+      document.getElementById(id).addEventListener('click', () => setTimeout(updateColors, 50))
+    );
+
+    // ── Animate ───────────────────────────────────────────
+    let t = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      t += 0.012;
+
+      // ── Step all parallax layers forward ─────────────────
+      layers.forEach(l => {
+        l.tx += (mx * l.strength.x - l.tx) * l.ease;
+        l.ty += (my * l.strength.y - l.ty) * l.ease;
+      });
+      const L0 = layers[0], L1 = layers[1], L2 = layers[2], L3 = layers[3], L4 = layers[4];
+
+      // ── Camera (layer 4 — nearest, most movement) ─────────
+      camera.position.x = L4.tx;
+      camera.position.y = L4.ty;
+      // Subtle lean: tilt camera slightly toward mouse
+      camera.rotation.z = -L4.tx * 0.018;
+      camera.lookAt(scene.position);
+
+      // ── Star field (layer 0 — deepest, barely moves) ──────
+      // Counter-direction: stars drift opposite for extra depth
+      scene.children[0].position.x = -L0.tx * 0.5;
+      scene.children[0].position.y = -L0.ty * 0.5;
+
+      // ── Nebula spheres (layer 1) ───────────────────────────
+      nebulas.forEach((n, i) => {
+        n.position.x = n.userData.ox !== undefined ? n.userData.ox : (n.userData.ox = n.position.x);
+        n.position.y = n.userData.oy !== undefined ? n.userData.oy : (n.userData.oy = n.position.y);
+        n.position.x = n.userData.ox + L1.tx * (0.4 + i * 0.08);
+        n.position.y = n.userData.oy + L1.ty * (0.3 + i * 0.05);
+        // Breathe
+        n.material.opacity = n.userData.baseOp * (0.82 + Math.sin(t * 0.7 + i * 1.4) * 0.22);
+      });
+
+      // ── Galaxy spiral (layer 2) ────────────────────────────
+      spiralPts.rotation.y += 0.00028;
+      spiralPts.position.x = L2.tx;
+      spiralPts.position.y = L2.ty;
+
+      // ── Near-field accent particles (layer 3 — big sweep) ──
+      nearPts.rotation.y -= 0.0009;
+      nearPts.rotation.z += 0.00025;
+      nearPts.position.x = L3.tx;
+      nearPts.position.y = L3.ty;
+
+      // ── Aurora ribbons (layer 1.5 — between nebula/spiral) ─
+      auroras.forEach((a, i) => {
+        if (a.userData.ox === undefined) { a.userData.ox = a.position.x; a.userData.oy = a.position.y; }
+        a.rotation.z = Math.sin(t * 0.38 + i) * 0.09 + L2.tx * 0.04;
+        a.position.x = a.userData.ox + L1.tx * (0.5 + i * 0.1);
+        a.position.y = a.userData.oy + L1.ty * (0.4 + i * 0.07) + Math.sin(t * a.userData.spd + i) * 0.3;
+        a.material.opacity = a.userData.baseOp * (0.65 + Math.sin(t * 0.55 + i * 2.1) * 0.38);
+      });
+
+      // ── Wireframe shapes (per-depth parallax, layer 3→4) ───
+      shapes.forEach((m, i) => {
+        m.rotation.x += m.userData.rx;
+        m.rotation.y += m.userData.ry;
+        m.rotation.z += m.userData.rz;
+        // Depth-weighted parallax: closer shapes swing more
+        const df = m.userData.depthFactor;
+        const px = L3.tx * (0.5 + df * 1.2);
+        const py = L3.ty * (0.4 + df * 0.9);
+        m.position.x = m.userData.baseX + px;
+        m.position.y = m.userData.baseY + Math.sin(t * m.userData.fy * 80 + m.userData.fOff) * 0.55 + py;
+        m.material.opacity = m.userData.baseOp + Math.sin(t * 1.2 + i * 0.8) * 0.032;
+      });
+
+      // ── Torus rings (spin + gentle mouse tilt) ─────────────
+      toruses.forEach((m, i) => {
+        m.rotation.z += m.userData.spd;
+        // Tilt the rings slightly toward mouse for 3-D feel
+        m.rotation.x += (L2.ty * 0.06 * (i % 2 === 0 ? 1 : -1) - m.rotation.x % 0.3) * 0.01;
+        m.rotation.y += (L2.tx * 0.06 * (i % 2 === 0 ? 1 : -1) - m.rotation.y % 0.3) * 0.01;
+      });
+
+      // ── Shooting stars ─────────────────────────────────────
+      if (--nextShot <= 0) { spawnShooter(); nextShot = 55 + Math.random() * 140; }
+      for (let i = shooters.length - 1; i >= 0; i--) {
+        const s = shooters[i];
+        s.line.position.x += s.vx;
+        s.line.position.y += s.vy;
+        s.life -= 0.022;
+        s.mat.opacity = Math.max(0, s.life * 0.92);
+        if (s.life <= 0) { scene.remove(s.line); shooters.splice(i, 1); }
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  })();
+
+  // ─── Card zoom on hover ──────────────────────────────────────────
+  (function() {
+    const cards = Array.from(document.querySelectorAll('.rounded-3xl')).filter(el => {
+      return !el.closest('aside') && !el.closest('header') && !el.closest('#mobile-menu');
+    });
+    cards.forEach(card => card.classList.add('tilt-card'));
+  })();
+
+  // ─── Cursor spotlight glow ───────────────────────────────────────
+  (function() {
+    const glow = document.getElementById('cursor-glow');
+    if (!glow || window.matchMedia('(pointer: coarse)').matches) {
+      // Hide on touch devices — gyro parallax already gives the 3D feel
+      if (glow) glow.style.display = 'none';
+      return;
+    }
+
+    let cx = window.innerWidth / 2;
+    let cy = window.innerHeight / 2;
+    let tx = cx, ty = cy;
+    let hidden = true;
+
+    // Smoothly chase the real cursor position
+    function loop() {
+      cx += (tx - cx) * 0.10;
+      cy += (ty - cy) * 0.10;
+      glow.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    document.addEventListener('mousemove', e => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (hidden) {
+        hidden = false;
+        glow.classList.remove('hidden-glow');
+      }
+    });
+
+    // Fade out when mouse leaves the window
+    document.addEventListener('mouseleave', () => {
+      hidden = true;
+      glow.classList.add('hidden-glow');
+    });
+    document.addEventListener('mouseenter', () => {
+      hidden = false;
+      glow.classList.remove('hidden-glow');
+    });
+
+    // Pulse slightly on click
+    document.addEventListener('mousedown', () => {
+      glow.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%) scale(1.35)`;
+      glow.style.transition = 'transform 0.15s ease, opacity 0.4s ease';
+    });
+    document.addEventListener('mouseup', () => {
+      glow.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%) scale(1)`;
+      glow.style.transition = 'opacity 0.4s ease';
+    });
+
+    // Start hidden until first mouse move
+    glow.classList.add('hidden-glow');
+  })();
+
+  // ─── Project filter bar ──────────────────────────────────────────
+  (function() {
+    const filterBtns = document.querySelectorAll('#project-filters .filter-btn');
+    const cards      = document.querySelectorAll('.project-card');
+    const noMsg      = document.getElementById('no-projects-msg');
+
+    function applyFilter(filter) {
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const tags = card.dataset.tags ? card.dataset.tags.split(',') : [];
+        const matches = filter === 'all' || tags.includes(filter);
+
+        if (matches) {
+          card.classList.remove('dimmed');
+          visibleCount++;
+        } else {
+          card.classList.add('dimmed');
+        }
+      });
+
+      noMsg.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // update active state
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        applyFilter(btn.dataset.filter);
+      });
+    });
+  })();
+
+</script>
+
+</body>
+</html>
